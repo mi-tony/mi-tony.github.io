@@ -92,14 +92,14 @@ const N = [
  ["chat","Chatovací aplikace","kom","Hlavní kanál; přijímá zprávy jen od vlastníka."],
  ["voice","Hlasové zprávy","kom","Chat → přepis řeči → text."],
  ["cli","Terminál (CLI)","kom","Textové rozhraní na serveru."],
- ["ssh","SSH","kom","Vzdálený přístup, jen klíče."],
- ["ssh2","SSH z tabletu","kom","Další zařízení.",0,"p"],
+ ["ssh","SSH","kom","Vzdálený přístup z více zařízení, jen klíče."],
  ["api","Lokální API","kom","HTTP API jen na localhostu, s klíčem."],
  ["files","Soubory do chatu","kom","Obrázky, PDF a audio přímo v chatu."],
  // pošta
- ["email","E-mail","mail","Čtení a třídění pošty; bez práva odesílat."],
- ["cal","Kalendář","mail","Čtení událostí."],
- ["oauth1","Registrace aplikace","mail","OAuth přístup k poště."],
+ ["email","E-mail","mail","Čtení, třídění a úklid pošty po schválených dávkách; nic nemaže natrvalo, bez práva odesílat."],
+ ["rules","Pravidla pošty","mail","Automatické třídění do složek (finance, nákupy, oznámení, reklama)."],
+ ["cal","Kalendář","mail","Čtení událostí přes přihlášený účet, bez veřejného odkazu."],
+ ["oauth1","Registrace aplikace","mail","OAuth přístup k poště a kalendáři; odvolatelný."],
  ["copil","Kancelářský AI asistent","mail","Nepřímo: výstupy z pracovního prostředí předává uživatel.",0,"i"],
  // cloud
  ["st1","Úložiště – zálohy","cloud","Šifrované zálohy serveru."],
@@ -123,7 +123,7 @@ const N = [
  ["dns","DNS hosting","infra","Doména a DNS záznamy webu."],
  ["pwd","Správce hesel","infra","Tajemství a klíče k zálohám; asistent nemá přístup.",0,"i"],
  // cron
- ["c1","Ranní plán","cron","Ráno v pracovní dny."],
+ ["c1","Ranní plán","cron","Ráno v pracovní dny: tři úkoly na den."],
  ["c2","Polední kontrola","cron","Průběžná kontrola úkolů."],
  ["c3","Odpolední kontrola","cron","Průběžná kontrola úkolů."],
  ["c4","Večerní shrnutí","cron","Shrnutí dne v pracovní dny."],
@@ -131,23 +131,29 @@ const N = [
  ["c6","Záloha serveru","cron","Denně, šifrovaně; hlásí jen chyby."],
  ["c7","Export úkolníku","cron","Měsíčně; hlásí jen chyby."],
  ["c8","Test obnovy záloh","cron","Čtvrtletně: stažení, rozšifrování, kontrolní součet."],
+ ["c9","Hlídka pošty","cron","Denně: důležité maily schované mimo doručenou; v neděli týdenní přehled."],
+ ["c10","Úklid reklamy","cron","Denně: reklama starší 30 dní do koše; hlásí jen chyby."],
+ ["c11","Úklid jednorázových kódů","cron","Denně: kódy starší 3 dní do koše; hlásí jen chyby."],
+ ["c12","Úklid úkolníku","cron","V pátek: hotové úkoly do koše, záznam zůstává v záloze."],
 ];
-for(let i=1;i<=8;i++) N.push(["p"+i,"Projekt "+i,"proj","Projektová karta.",0,i===8?"p":""]);
+for(let i=1;i<=8;i++) N.push(["p"+i,"Projekt "+i,"proj","Projektová karta.",0,""]);
 N.push(
  ["search","Vyhledávání","web","Hledání na webu."],
  ["read","Čtení stránek","web","Text stránek a PDF."],
  ["brow","Prohlížeč","web","Ovládání webu v prohlížeči."],
- ["cms","Web (CMS)","web","Správa obsahu přes API – jen koncepty.",0,"p"],
+ ["cms","Web (CMS)","web","Správa webu z příkazové řádky: koncepty, publikuje vlastník; zásah jen po záloze."],
+ ["webh","Webhosting","web","Hosting webu; přístup klíčem, zálohy instalací u asistenta."],
+ ["pages","Statické stránky","web","Veřejné stránky včetně této mapy; nahrávání klíčem jen k jednomu repozitáři."],
 );
 const X = [
  ["llm1","core"],["llm4","core"],["stt","voice"],["voice","chat"],["img","llm4","s"],["llm5","vpn"],["appr","chat"],["skills","mem"],
- ["c1","chat"],["c2","chat"],["c3","chat"],["c4","chat"],["c5","chat"],["c6","chat"],["c7","chat"],["c8","chat"],
- ["c1","cal"],["c1","tasks"],["c2","tasks"],["c3","tasks"],["c4","tasks"],["c5","ideas"],
+ ["c1","chat"],["c2","chat"],["c3","chat"],["c4","chat"],["c5","chat"],["c6","chat"],["c7","chat"],["c8","chat"],["c9","chat"],["c10","chat"],["c11","chat"],["c12","chat"],
+ ["c1","cal"],["c1","tasks"],["c2","tasks"],["c3","tasks"],["c4","tasks"],["c5","ideas"],["c9","email"],["c9","rules"],["c10","email"],["c11","email"],["c12","tasks"],
  ["c6","st1"],["c6","sync"],["c7","task"],["c7","st1"],["c8","st1"],
  ["sync","st1"],["sync","st2"],["oauth2","sync"],["st2","fin"],["st2","fout"],["st2","farch"],
- ["oauth1","email"],["email","copil"],["ssh","fw"],["ssh","vpn"],["mon","vpn"],["vpn","fw"],["router","os"],["svc","chat"],["cli","ssh"],["api","cli"],["files","chat"],["ssh2","ssh"],
- ["pwd","st1"],["pwd","oauth2"],["pwd","cms"],["dns","cms"],
- ["p1","fin"],["p4","p5"],["p7","cms"],["p6","p7"],["p8","fin"],["proj","tasks"],
+ ["oauth1","email"],["oauth1","cal"],["rules","email"],["email","copil"],["ssh","fw"],["ssh","vpn"],["mon","vpn"],["vpn","fw"],["router","os"],["svc","chat"],["cli","ssh"],["api","cli"],["files","chat"],
+ ["pwd","st1"],["pwd","oauth2"],["dns","cms"],["webh","cms"],["webh","dns"],
+ ["p1","fin"],["p4","p5"],["p7","cms"],["p6","p7"],["p8","copil"],["proj","tasks"],
  ["p1","tproj"],["p2","tproj"],["p3","tproj"],["p4","tproj"],["p5","tproj"],["p6","tproj"],["p7","tproj"],
  ["brow","search"],["read","search"],
 ];
