@@ -96,7 +96,9 @@ const N = [
  ["api","Lokální API","kom","HTTP API jen na localhostu, s klíčem."],
  ["files","Soubory do chatu","kom","Obrázky, PDF a audio přímo v chatu."],
  // pošta
- ["email","E-mail","mail","Čtení, třídění a úklid pošty po schválených dávkách; nic nemaže natrvalo, bez práva odesílat."],
+ ["email","E-mail","mail","Čtení, třídění, úklid a koncepty; nic nemaže natrvalo, odesílá vlastník."],
+ ["email2","Druhá schránka","mail","Čtení a třídění do štítků; nic nemaže natrvalo, neodesílá."],
+ ["email3","Projektová schránka","mail","Dotazy k projektu: odesílá až po schválení textu, čte jen odpovědi na ně."],
  ["rules","Pravidla pošty","mail","Automatické třídění do složek (finance, nákupy, oznámení, reklama)."],
  ["cal","Kalendář","mail","Čtení událostí přes přihlášený účet, bez veřejného odkazu."],
  ["oauth1","Registrace aplikace","mail","OAuth přístup k poště a kalendáři; odvolatelný."],
@@ -118,45 +120,57 @@ const N = [
  ["os","Operační systém","infra","Serverový systém, celý disk k dispozici."],
  ["svc","Správce služeb","infra","Služby samy naběhnou po výpadku proudu."],
  ["fw","Firewall","infra","Příchozí provoz zakázán, výjimky jen LAN a VPN."],
- ["vpn","VPN","infra","Soukromá síť pro vzdálený přístup, HTTPS."],
- ["mon","Monitoring agentů","infra","Přehled běhu, jen z VPN a LAN."],
+ ["vpn","VPN","infra","Soukromá síť pro vzdálený přístup."],
  ["router","Router / DHCP","infra","Pevná adresa serveru v LAN."],
  ["dns","DNS hosting","infra","Doména a DNS záznamy webu."],
- ["scan","Skener","infra","Síťový skener; skeny jdou do složky Od asistenta."],
+ ["scan","Tiskárna a skener","infra","Tisk a skenování po síti; skeny jdou do složky Od asistenta."],
+ ["nas","Domácí úložiště","infra","Druhá kopie záloh doma, zapínaná jen na zálohu.",0,"p"],
  ["pwd","Správce hesel","infra","Tajemství a klíče k zálohám; asistent nemá přístup.",0,"i"],
  // cron
  ["c1","Ranní plán","cron","Ráno v pracovní dny: tři úkoly na den."],
  ["c2","Polední kontrola","cron","Průběžná kontrola úkolů."],
  ["c3","Odpolední kontrola","cron","Průběžná kontrola úkolů."],
  ["c4","Večerní shrnutí","cron","Shrnutí dne v pracovní dny."],
- ["c5","Připomínka nápadů","cron","Dvakrát týdně z backlogu."],
- ["c6","Záloha serveru","cron","Denně, šifrovaně; hlásí jen chyby."],
+ ["c5","Sběr nápadů","cron","V sobotu: uloží nápady z chatu do backlogu a navrhne, co spojit a dotáhnout."],
+ ["c6","Záloha serveru","cron","Denně, šifrovaně, včetně testovacího webu; hlásí jen chyby."],
  ["c7","Export úkolníku","cron","Měsíčně; hlásí jen chyby."],
  ["c8","Test obnovy záloh","cron","Čtvrtletně: stažení, rozšifrování, kontrolní součet."],
  ["c9","Hlídka pošty","cron","Denně: důležité maily schované mimo doručenou; v neděli týdenní přehled."],
  ["c10","Úklid reklamy","cron","Denně: reklama starší 30 dní do koše; hlásí jen chyby."],
  ["c11","Úklid jednorázových kódů","cron","Denně: kódy starší 3 dní do koše; hlásí jen chyby."],
  ["c12","Úklid úkolníku","cron","V pátek: hotové úkoly do koše, záznam zůstává v záloze."],
- ["c13","Návrhy úkolů","cron","Ve čtvrtek: návrhy samostatné práce pro asistenta na zbytek týdne."],
- ["c14","Hlídání ceny","cron","Hodinově přes den: cena a dostupnost zboží; hlásí jen při splnění podmínky."],
+ ["c13","Návrhy úkolů","cron","V úterý: návrhy samostatné práce pro asistenta na další dny."],
+ ["c14","Hlídání ceny","cron","Hodinově přes den: jedna sledovaná cena; hlásí jen při dosažení cíle."],
+ ["c15","Třídění druhé schránky","cron","Denně: roztřídí novou poštu a starou reklamu dá do koše; hlásí jen neznámé odesílatele."],
+ ["c16","Hlídka odpovědí","cron","V pracovní dny: nové odpovědi na odeslané dotazy; jinak mlčí."],
+ ["c17","Hlídka souborů","cron","Denně: nové soubory ve složce Do asistenta, o kterých nepadlo slovo."],
+ ["c18","Týdenní retrospektiva","cron","V neděli: návrhy, co zlepšit v postupech; sama nic nemění."],
+ ["c19","Měsíční revize úkolů","cron","První pondělí v měsíci: projde otevřené úkoly, rozhoduje vlastník."],
+ ["c20","Hlídač disku","cron","Týdně: chyby disku v systémovém logu; jinak mlčí."],
+ ["c21","Hlídka přihlášení","cron","Denně: včas upozorní, že končí přihlášení k hlavnímu LLM."],
+ ["c22","Kontrola verzí","cron","Měsíčně: nová verze propojení s chatem; nic neinstaluje."],
+ ["c23","Hlídky témat na webu","cron","Týdně a měsíčně: změny u vybraných témat ve veřejných zdrojích."],
 ];
-for(let i=1;i<=12;i++) N.push(["p"+i,"Projekt "+i,"proj","Projektová karta.",0,""]);
+for(let i=1;i<=13;i++) N.push(["p"+i,"Projekt "+i,"proj","Projektová karta.",0,""]);
 N.push(
  ["search","Vyhledávání","web","Hledání na webu."],
  ["read","Čtení stránek","web","Text stránek a PDF."],
  ["brow","Prohlížeč","web","Ovládání webu v prohlížeči."],
- ["cms","Web (CMS)","web","Správa webu z příkazové řádky: koncepty, publikuje vlastník; zásah jen po záloze."],
+ ["cms","Web (CMS)","web","Správa webu z příkazové řádky; zveřejnění jen na pokyn vlastníka, zásah jen po záloze."],
+ ["tweb","Testovací web","web","Oddělené prostředí na serveru pro vývoj nového webu; jen z LAN a VPN."],
  ["webh","Webhosting","web","Hosting webu; přístup klíčem, zálohy instalací u asistenta."],
  ["pages","Statické stránky","web","Veřejné stránky včetně této mapy; nahrávání klíčem jen k jednomu repozitáři."],
  ["soc","Sociální sítě","web","Koncepty příspěvků a grafik; publikuje vlastník."],
 );
 const X = [
  ["llm1","core"],["llm4","core"],["stt","voice"],["voice","chat"],["img","llm4","s"],["llm5","vpn"],["appr","chat"],["skills","mem"],
- ["c1","chat"],["c2","chat"],["c3","chat"],["c4","chat"],["c5","chat"],["c6","chat"],["c7","chat"],["c8","chat"],["c9","chat"],["c10","chat"],["c11","chat"],["c12","chat"],["c13","chat"],["c14","chat"],
- ["c1","cal"],["c1","tasks"],["c2","tasks"],["c3","tasks"],["c4","tasks"],["c5","ideas"],["c9","email"],["c9","rules"],["c10","email"],["c11","email"],["c12","tasks"],["c13","tasks"],["c14","read"],["wcal","c1"],["scan","fout"],
+ ["c1","chat"],["c2","chat"],["c3","chat"],["c4","chat"],["c5","chat"],["c6","chat"],["c7","chat"],["c8","chat"],["c9","chat"],["c10","chat"],["c11","chat"],["c12","chat"],["c13","chat"],["c14","chat"],["c15","chat"],["c16","chat"],["c17","chat"],["c18","chat"],["c19","chat"],["c20","chat"],["c21","chat"],["c22","chat"],["c23","chat"],
+ ["c1","cal"],["c1","tasks"],["c2","tasks"],["c3","tasks"],["c4","tasks"],["c5","ideas"],["c9","email"],["c9","rules"],["c10","email"],["c11","email"],["c12","tasks"],["c13","tasks"],["wcal","c1"],["scan","fout"],
+ ["c15","email2"],["c16","email3"],["c17","fin"],["c18","skills"],["c19","tasks"],["c20","os"],["c21","llm1"],["c22","svc"],["c23","search"],["c23","read"],
+ ["tweb","os"],["tweb","vpn"],["tweb","fw"],["c6","tweb"],["nas","c6"],["email3","p7"],["p13","tweb"],["p13","p6"],
  ["c6","st1"],["c6","sync"],["c7","task"],["c7","st1"],["c8","st1"],
  ["sync","st1"],["sync","st2"],["oauth2","sync"],["st2","fin"],["st2","fout"],["st2","farch"],
- ["oauth1","email"],["oauth1","cal"],["rules","email"],["email","copil"],["ssh","fw"],["ssh","vpn"],["mon","vpn"],["vpn","fw"],["router","os"],["svc","chat"],["cli","ssh"],["api","cli"],["files","chat"],
+ ["oauth1","email"],["oauth1","cal"],["rules","email"],["email","copil"],["ssh","fw"],["ssh","vpn"],["vpn","fw"],["router","os"],["svc","chat"],["cli","ssh"],["api","cli"],["files","chat"],
  ["pwd","st1"],["pwd","oauth2"],["dns","cms"],["webh","cms"],["webh","dns"],
  ["p1","fin"],["p4","p5"],["p7","cms"],["p6","p7"],["p8","copil"],["proj","tasks"],["p9","webh"],["p10","soc"],["soc","fout"],
  ["p1","tproj"],["p2","tproj"],["p3","tproj"],["p4","tproj"],["p5","tproj"],["p6","tproj"],["p7","tproj"],
@@ -210,7 +224,7 @@ function tick(){
     const isCore=a.id==="core"||b.id==="core";
     const coreLeaf=isCore&&(a.g==="core"&&!a.hub||b.g==="core"&&!b.hub);
     const same=(a.g===b.g)||(a.id===b.g)||(b.id===a.g);
-    const rest = coreLeaf?70 : isCore?210 : same?55 : 170;
+    const rest = coreLeaf?70 : isCore?210 : same?(a.g==="cron"?120:55) : 170;
     const str = coreLeaf?0.05 : same?0.06 : isCore?0.04 : 0.008;
     const f=(d-rest)*str*k;dx/=d;dy/=d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f;});
   nodes.forEach(n=>{n.vx-=n.x*0.004*k;n.vy-=n.y*0.004*k;});
